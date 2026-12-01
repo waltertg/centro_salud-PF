@@ -1,266 +1,228 @@
 @extends('layouts.main')
+
 @section('user_name')
+    <a href="{{ route('pobladores.dashboard') }}"
+       class="flex items-center gap-2 px-2 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white transition">
+        <i class="fas fa-arrow-left"></i>
+        Volver
+    </a>
+@endsection
+
 @section('contenido')
 
-<div class="p-2 space-y-4">
+<div class="space-y-5">
 
-    <!-- ENCABEZADO: GESTION DE POBLADORES -->
+    <!-- ENCABEZADO -->
+    <div class="flex flex-wrap justify-between items-center gap-4 p-5 bg-blue-100 rounded-2xl">
 
-    <div class="flex justify-between items-center w-full
-                 pb-4 px-2">
+        <div class="flex items-center gap-4">
+            <i class="fas fa-users text-5xl text-blue-700"></i>
 
-        <!-- PARTE IZQUIERDA -->
-        <div class="flex items-center gap-5">
+            <div>
+                <h1 class="text-3xl font-bold text-blue-900">
+                    Personas Registradas
+                </h1>
 
-            <i class="fas fa-users text-6xl text-blue-700"></i>
-
-            <div class="flex flex-col gap-1">
-
-                <span class="text-4xl font-bold text-blue-900">
-                    Gestión de Pobladores
-                </span>
-
-                <span class="text-lg text-blue-800">
-                    Administración del padrón familiar de las comunidades.
-                </span>
-
-            </div>
-
-        </div>
-
-        <!-- PARTE DERECHA: FECHA -->
-        <div class="flex items-center gap-2 bg-blue-100
-                    border border-blue-200 px-4 py-3 rounded-xl">
-
-            <i class="fas fa-calendar-days text-2xl text-blue-600"></i>
-
-            <span class="text-sm font-semibold text-blue-900">
-                {{ date('d-m-y') }}
-            </span>
-
-        </div>
-
-    </div>
-
-
-   
-    <!-- TARJETAS DE POBLADORES -->
-    
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <!-- PRIMERA TARJETA: REGISTRAR POBLADOR -->
-
-        <div class="relative bg-blue-50 border-2 border-blue-300
-                    rounded-xl p-6 shadow-sm">
-
-            <!-- ETIQUETA PRIMERO -->
-            <span class="absolute top-0 right-2 bg-green-500
-                         text-white text-sm font-bold
-                         px-4 py-2 rounded-full">
-                Primero
-            </span>
-
-            <!-- CONTENIDO SUPERIOR -->
-            <div class="flex items-center gap-5">
-
-                <!-- ICONO -->
-                <div class="flex items-center justify-center
-                            w-44 h-44 shrink-0 rounded-full
-                            bg-blue-100 text-blue-600">
-
-                    <i class="fas fa-user-plus text-7xl"></i>
-
-                </div>
-
-                <!-- TEXTO -->
-                <div class="flex-1 min-w-0">
-
-                    <h2 class="text-2xl font-bold text-blue-900">
-                        Registrar Poblador
-                    </h2>
-
-                    <p class="text-lg text-blue-800 mt-3">
-                        Registrar personas nuevas
-                        en la base de datos.
-                    </p>
-
-                    <!-- BOTON -->
-                    <div class="flex justify-end mt-6">
-
-                        <a href="{{ route('pobladores.create') }}"
-                           class="inline-flex items-center gap-3
-                                  bg-blue-600 hover:bg-blue-700
-                                  text-white px-7 py-4 rounded-xl
-                                  font-semibold text-lg transition">
-
-                            <i class="fas fa-plus text-2xl"></i>
-
-                            Nuevo Poblador
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- SEGUNDA TARJETA: PERSONAS REGISTRADAS -->
-
-        <div class="bg-green-50 border-2 border-green-300
-                    rounded-xl p-6 shadow-sm">
-
-            <!-- CONTENIDO SUPERIOR -->
-            <div class="flex items-center gap-5">
-
-                <!-- ICONO -->
-                <div class="flex items-center justify-center
-                            w-44 h-44 shrink-0 rounded-full
-                            bg-teal-100 text-blue-600">
-
-                    <i class="fas fa-users text-7xl"></i>
-
-                </div>
-
-                <!-- TEXTO -->
-                <div class="flex-1 min-w-0">
-
-                    <h2 class="text-2xl font-bold text-blue-900">
-                        Personas Registradas
-                    </h2>
-
-                    <p class="text-lg text-blue-800 mt-3">
-                        Consultar y buscar personas
-                        existentes en el padrón.
-                    </p>
-
-                    <!-- BOTON -->
-                    <div class="flex justify-end mt-6">
-
-                        <a href="#"
-                           class="inline-flex items-center gap-3
-                                  bg-blue-600 hover:bg-blue-700
-                                  text-white px-7 py-4 rounded-xl
-                                  font-semibold text-lg transition">
-
-                            <i class="fas fa-search text-2xl"></i>
-
-                            Buscar Personas
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    
-    <!-- TARJETA: ADMINISTRAR FAMILIAS -->
-   
-
-    <div class="relative flex items-center w-full min-h-[240px]
-                overflow-hidden rounded-xl border-2 border-indigo-300
-                bg-gradient-to-r from-indigo-100 via-white to-blue-100
-                px-8 py-6 shadow-sm">
-
-        <!-- IMAGEN DECORATIVA DERECHA -->
-
-        <div class="absolute inset-y-0 right-0 w-1/2 hidden sm:block">
-
-            <img src="{{ asset('images/familia-banner.png') }}"
-                  alt="Familia"
-                  class="w-full h-full object-cover object-right">
-
-            <!-- DEGRADADO -->
-            <div class="absolute inset-0 bg-gradient-to-r
-                        from-indigo-100 via-indigo-100/60 to-transparent">
-            </div>
-
-        </div>
-
-
-        <!-- CONTENIDO PRINCIPAL -->
-
-        <div class="relative z-10 flex items-center gap-8
-                    max-w-full sm:max-w-[85%]">
-
-            <!-- ICONO DE CASA -->
-
-            <div class="flex items-center justify-center
-                        shrink-0 w-52 h-44 text-blue-600">
-
-                <i class="fas fa-house-user text-8xl"></i>
-
-            </div>
-
-
-            <!-- TEXTO Y BOTON -->
-
-            <div class="flex flex-col gap-2">
-
-                <h2 class="text-3xl font-bold text-blue-900">
-                    Administrar Familias
-                </h2>
-
-                <p class="text-lg text-blue-900">
-                    Crear familias y agregar personas con sus respectivos parentescos.
+                <p class="text-blue-800">
+                    Administración y consulta de los pobladores registrados.
                 </p>
-
-                <!-- BOTON -->
-
-                <div class="flex justify-start mt-3">
-
-                    <a href="#"
-                       class="inline-flex items-center gap-3
-                              bg-blue-600 hover:bg-blue-700
-                              text-white font-semibold text-lg
-                              px-7 py-4 rounded-xl transition">
-
-                        <i class="fas fa-user-plus text-2xl"></i>
-
-                        Gestionar Familias
-
-                    </a>
-
-                </div>
-
             </div>
-
         </div>
+
+        <a href="{{ route('pobladores.create') }}"
+           class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-3 rounded-xl font-semibold">
+            <i class="fas fa-user-plus mr-2"></i>
+            Nuevo poblador
+        </a>
 
     </div>
 
 
-   
-    <!-- INFORMACION IMPORTANTE -->
-    
+    <!-- MENSAJE DE ÉXITO -->
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl">
+            <i class="fas fa-check-circle mr-2"></i>
+            {{ session('success') }}
+        </div>
+    @endif
 
-    <div class="flex items-center gap-4 bg-blue-50
-                border border-blue-200 rounded-xl p-4">
+    <!-- ERRORES -->
+    @if($errors->any())
+        <div class="bg-red-100 border border-red-300 text-red-800 p-4 rounded-xl">
+            <ul class="list-disc pl-5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        <i class="fas fa-lightbulb text-4xl text-blue-600"></i>
+    <!-- CONTADOR -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-        <div class="flex flex-col">
+        <div class="bg-white border border-gray-200 shadow-sm rounded-2xl p-5">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-gray-500 text-sm">Total de pobladores</p>
+                    <p class="text-3xl font-bold text-blue-800">
+                        {{ $pobladores->total() }}
+                    </p>
+                </div>
+                <i class="fas fa-users text-4xl text-blue-300"></i>
+            </div>
+        </div>
 
-            <span class="font-bold text-blue-800 text-lg">
-                Información importante:
-            </span>
+        <div class="bg-white border border-gray-200 shadow-sm rounded-2xl p-5">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-gray-500 text-sm">Página actual</p>
+                    <p class="text-3xl font-bold text-green-700">
+                        {{ $pobladores->currentPage() }}
+                    </p>
+                </div>
+                <i class="fas fa-file-alt text-4xl text-green-300"></i>
+            </div>
+        </div>
 
-            <p class="text-blue-900">
-                Primero registre a las personas, luego agréguelas
-                en una familia para mantener un padrón actualizado.
-            </p>
+        <div class="bg-white border border-gray-200 shadow-sm rounded-2xl p-5">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-gray-500 text-sm">Registros por página</p>
+                    <p class="text-3xl font-bold text-purple-700">10</p>
+                </div>
+                <i class="fas fa-list text-4xl text-purple-300"></i>
+            </div>
+        </div>
 
+    </div>
+
+    <!-- TABLA -->
+    <div class="bg-white border border-gray-200 shadow-md rounded-2xl overflow-hidden">
+
+        <div class="p-5 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-800">
+                <i class="fas fa-table text-blue-600 mr-2"></i>
+                Listado de pobladores
+            </h2>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-blue-700 text-white">
+                    <tr>
+                        <th class="px-4 py-4">N.º</th>
+                        <th class="px-4 py-4">DNI</th>
+                        <th class="px-4 py-4">Nombres y apellidos</th>
+                        <th class="px-4 py-4">Sexo</th>
+                        <th class="px-4 py-4">Nacimiento</th>
+                        <th class="px-4 py-4">Comunidad</th>
+                        <th class="px-4 py-4">Teléfono</th>
+                        <th class="px-4 py-4 text-center">Estado</th>
+                        <th class="px-4 py-4 text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-200">
+
+                    @forelse($pobladores as $poblador)
+
+                        <tr class="hover:bg-blue-50 transition">
+
+                            <td class="px-4 py-4 font-semibold">
+                                {{ $pobladores->firstItem() + $loop->index }}
+                            </td>
+
+                            <td class="px-4 py-4">
+                                {{ $poblador->dni ?? 'Sin DNI' }}
+                            </td>
+
+                            <td class="px-4 py-4">
+                                <div class="font-semibold text-gray-800">
+                                    {{ $poblador->nombres }}
+                                </div>
+
+                                <div class="text-gray-500 text-xs">
+                                    {{ $poblador->apellido_paterno }}
+                                    {{ $poblador->apellido_materno }}
+                                </div>
+                            </td>
+
+                            <td class="px-4 py-4">
+                                {{ $poblador->sexo == 'M' ? 'Masculino' : 'Femenino' }}
+                            </td>
+
+                            <td class="px-4 py-4">
+                                {{ \Carbon\Carbon::parse($poblador->fecha_de_nacimiento)->format('d/m/Y') }}
+                            </td>
+
+                            <td class="px-4 py-4">
+                                {{ $poblador->comunidad->nombre ?? 'Sin comunidad' }}
+                            </td>
+
+                            <td class="px-4 py-4">
+                                {{ $poblador->telefono ?? 'Sin teléfono' }}
+                            </td>
+
+                            <td class="px-4 py-4 text-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                    Activo
+                                </span>
+                            </td>
+
+                            <td class="px-4 py-4">
+                                <div class="flex justify-center gap-2">
+
+                                    <a href="{{ route('pobladores.show', $poblador->id) }}"
+                                       title="Ver información"
+                                       class="bg-blue-100 text-blue-700 hover:bg-blue-200 p-2 rounded-lg">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+
+                                    <a href="{{ route('pobladores.edit', $poblador->id) }}"
+                                       title="Editar"
+                                       class="bg-yellow-100 text-yellow-700 hover:bg-yellow-200 p-2 rounded-lg">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="9" class="text-center py-12 text-gray-500">
+                                <i class="fas fa-users text-5xl text-gray-300 mb-3"></i>
+
+                                <p class="font-semibold text-lg">
+                                    No hay pobladores registrados.
+                                </p>
+
+                                <p class="text-sm mt-1">
+                                    Comienza agregando una nueva persona.
+                                </p>
+
+                                <a href="{{ route('pobladores.create') }}"
+                                   class="inline-block mt-4 bg-blue-700 text-white px-5 py-2 rounded-xl">
+                                    Registrar poblador
+                                </a>
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINACIÓN -->
+        <div class="p-5 border-t">
+            {{ $pobladores->links() }}
         </div>
 
     </div>

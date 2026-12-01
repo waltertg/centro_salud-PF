@@ -2,7 +2,7 @@
     <i class="w-8 fas fa-home"></i>
     Inicio
 </a>
-<a href="{{ route('pobladores.index') }}">
+<a href="{{ route('pobladores.dashboard') }}">
     <i class="w-8 fas fa-users"></i>
     Pobladores
 </a>

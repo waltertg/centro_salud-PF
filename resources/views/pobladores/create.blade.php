@@ -2,8 +2,8 @@
 @section('user_name')
 
     <a href="{{ route('pobladores.index') }}"
-       class="flex items-center gap-2 px-4 py-3 rounded-xl
-              bg-blue-600 hover:bg-blue-700 text-white transition">
+       class="flex items-center gap-2 px-2 py-2 rounded-xl
+              bg-red-600 hover:bg-red-700 text-white transition">
 
         <i class="fas fa-arrow-left"></i>
         Volver
@@ -41,44 +41,155 @@
                  </span>
             </div>
         </div><!-- fin encabezado -->
-        <!-- navegación -->
-        <div class="flex gap-4 items-center w-full text-white">
-           <!--  -- Registrar poblador -- -->
-            <a href="{{ route('pobladores.create') }}"
-            class="border rounded-2xl p-2 transition duration-200
-            {{ request()->routeIs('pobladores.create')
-                    ? 'bg-blue-800 border-blue-900 shadow-lg ring-2 ring-blue-300'
-                    : 'bg-blue-500 border-blue-600 hover:bg-blue-700' }}">
-
-                <i class="fas fa-user-plus"></i>
-                Registrar poblador
-            </a>
 
 
-            <!-- -- Personas registradas -- -->
-            <a href="{{ route('pobladores.index') }}"
-            class="border rounded-2xl p-2 transition duration-200
-            {{ request()->routeIs('pobladores.index')
-                    ? 'bg-green-800 border-green-900 shadow-lg ring-2 ring-green-300'
-                    : 'bg-green-500 border-green-600 hover:bg-green-700' }}">
+        <!-- FORMULARIO DE REGISTRO -->
+        <div class="bg-white border border-gray-200 shadow-md rounded-2xl p-6">
 
-                <i class="fas fa-users"></i>
-                Personas registradas
-            </a>
+            <form action="{{ route('pobladores.store') }}" method="POST">
+                @csrf
 
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-            <!-- -- Administrar familias -- -->
-            <a href=""
-            class="border rounded-2xl p-2 transition duration-200
-            {{ request()->routeIs('familias.*')
-                    ? 'bg-yellow-700 border-yellow-900 shadow-lg ring-2 ring-yellow-200'
-                    : 'bg-yellow-400 border-yellow-500 hover:bg-yellow-600' }}">
+                    <!-- DNI -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">DNI</label>
+                        <input type="text" name="dni" maxlength="15"
+                            value="{{ old('dni') }}"
+                            placeholder="Ingrese el DNI"
+                            class="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500">
+                        @error('dni')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                <i class="fas fa-home"></i>
-                Administrar familias
-            </a>
+                    <!-- Nombres -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Nombres *</label>
+                        <input type="text" name="nombres" required
+                            value="{{ old('nombres') }}"
+                            placeholder="Ingrese los nombres"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('nombres')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
 
+                    <!-- Apellido paterno -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Apellido paterno *</label>
+                        <input type="text" name="apellido_paterno" required
+                            value="{{ old('apellido_paterno') }}"
+                            placeholder="Apellido paterno"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('apellido_paterno')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Apellido materno -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Apellido materno *</label>
+                        <input type="text" name="apellido_materno" required
+                            value="{{ old('apellido_materno') }}"
+                            placeholder="Apellido materno"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('apellido_materno')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Fecha de nacimiento -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Fecha de nacimiento *</label>
+                        <input type="date" name="fecha_de_nacimiento" required
+                            max="{{ date('Y-m-d') }}"
+                            value="{{ old('fecha_de_nacimiento') }}"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('fecha_de_nacimiento')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Sexo -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Sexo *</label>
+                        <select name="sexo" required
+                            class="w-full border rounded-xl px-4 py-3">
+                            <option value="">Seleccione el sexo</option>
+                            <option value="M" {{ old('sexo') == 'M' ? 'selected' : '' }}>Masculino</option>
+                            <option value="F" {{ old('sexo') == 'F' ? 'selected' : '' }}>Femenino</option>
+                        </select>
+                        @error('sexo')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Comunidad -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Comunidad *</label>
+                        <select name="id_comunidad" required
+                            class="w-full border rounded-xl px-4 py-3">
+                            <option value="">Seleccione una comunidad</option>
+
+                            @foreach($comunidades as $comunidad)
+                                <option value="{{ $comunidad->id }}"
+                                    {{ old('id_comunidad') == $comunidad->id ? 'selected' : '' }}>
+                                    {{ $comunidad->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_comunidad')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-2">Teléfono</label>
+                        <input type="text" name="telefono" maxlength="20"
+                            value="{{ old('telefono') }}"
+                            placeholder="Número de teléfono"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('telefono')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Dirección -->
+                    <div class="md:col-span-2 lg:col-span-3">
+                        <label class="block font-semibold text-gray-700 mb-2">Dirección</label>
+                        <input type="text" name="direccion" maxlength="200"
+                            value="{{ old('direccion') }}"
+                            placeholder="Ingrese la dirección del poblador"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('direccion')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex justify-end gap-3 mt-8">
+
+                    <a href="{{ route('pobladores.create') }}"
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-xl font-semibold">
+                        <i class="fas fa-eraser mr-2"></i>
+                        Limpiar
+                    </a>
+
+                    <button type="submit"
+                        class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-xl font-semibold">
+                        <i class="fas fa-save mr-2"></i>
+                        Guardar Poblador
+                    </button>
+
+                </div>
+
+            </form>
         </div>
-        
+
+
     </div>
 @endsection

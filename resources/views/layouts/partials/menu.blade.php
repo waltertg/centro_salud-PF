@@ -8,7 +8,7 @@
         Inicio
     </a>
 
-    <a href="{{ route('pobladores.index') }}"
+    <a href="{{ route('pobladores.dashboard') }}"
        class="flex items-center rounded-lg px-3 py-3 gap-3 hover:bg-blue-700 transition
        {{ request()->routeIs('pobladores.*') ? 'bg-blue-700' : '' }}">
         <i class="w-8 fas fa-users"></i>
