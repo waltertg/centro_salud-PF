@@ -7,6 +7,7 @@ use App\Http\Controllers\DefuncionController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\PobladorController;
+use App\Http\Controllers\FamiliaController;
 Route::redirect('/', '/inicio');
 
 Route::get('/inicio', function () {
@@ -48,9 +49,9 @@ Route::put('/pobladores/{id}', [PobladorController::class, 'update'])
 
 /* ------------ RUTA DE FAMILIA ------------ */
 
-// Administrar familias
-Route::get('/familias', function () {return view('familias.index');
-})->name('familias.index');
+// Administrar familias y mostrar el totoal de familias por comunidad
+Route::get('/familias', [FamiliaController::class, 'index'])
+    ->name('familias.index');
 
 // Crear familia
 Route::get('/familias/create', function () {return view('familias.create');

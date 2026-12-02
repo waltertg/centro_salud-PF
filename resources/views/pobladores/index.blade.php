@@ -46,7 +46,7 @@
         </div>
     @endif
 
-    <!-- ERRORES -->
+    <!-- MENSAJE DE ERRORES -->
     @if($errors->any())
         <div class="bg-red-100 border border-red-300 text-red-800 p-4 rounded-xl">
             <ul class="list-disc pl-5">

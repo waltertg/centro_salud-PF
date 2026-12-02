@@ -145,7 +145,7 @@
 
                 <div class="flex justify-start mt-2">
 
-                    <a href="#"
+                    <a href="{{ route('familias.index') }}"
                        class="inline-flex items-center gap-3
                               bg-blue-600 hover:bg-blue-700
                               text-white font-semibold text-lg
