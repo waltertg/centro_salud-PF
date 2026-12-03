@@ -29,4 +29,9 @@ class Pobladore extends Model
             'id_comunidad'
         );
     }
+
+    public function getNombreCompletoAttribute()
+    {
+        return trim("{$this->nombres} {$this->apellido_paterno} {$this->apellido_materno}");
+    }
 }

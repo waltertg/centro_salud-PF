@@ -1,190 +1,276 @@
 @extends('layouts.main')
-@section('subtitulo','Registrar Nacimiento')
-@section('boton-crear')
-<a href="{{ route('nacimientos.index') }}" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500">
-        <i class="fa-solid fa-arrow-left"></i> Regresar
+@section('subtitulo', 'Nuevo Nacimiento')
+@section('user_name')
+
+    <a href="{{ route('nacimientos.index') }}"
+       class="flex items-center gap-2 px-2 py-2 rounded-xl
+              bg-red-600 hover:bg-red-700 text-white transition">
+
+        <i class="fas fa-arrow-left"></i>
+        Volver
+
     </a>
+
 @endsection
 @section('contenido')
-<h1 class="text-xl font-bold mb-4">Nuevo Registro de Nacimiento</h1>
-@if ($errors->any())
-<div class="bg-red-500 text-white px-4 py-2 rounded mb-4">
-    <ul class="list-disc pl-5">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
+    <form action="{{ route('nacimientos.store') }}" method="post" class="grid grid-cols-4 gap-4"
+        x-data='{
+            pobladores: @json($pobladores),
+            tipoMadre: "{{ old('tipo_madre', 'poblador') }}",
+            tipoPadre: "{{ old('tipo_padre', 'poblador') }}",
+            madreId: "{{ old('id_madre', '') }}",
+            padreId: "{{ old('id_padre', '') }}",
+            madreDni: "{{ old('madre_dni', '') }}",
+            madreNombre: "{{ old('madre_nombre_completo', '') }}",
+            padreDni: "{{ old('padre_dni', '') }}",
+            padreNombre: "{{ old('padre_nombre_completo', '') }}",
+            get madreSeleccionada() {
+                return this.pobladores.find(p => p.id == this.madreId) || null;
+            },
+            get padreSeleccionado() {
+                return this.pobladores.find(p => p.id == this.padreId) || null;
+            }
+        }'>
+        @csrf
 
-<form action="{{ route('nacimientos.store') }}" method="POST" class="space-y-4">
-    @csrf
+        {{-- Datos del recién nacido (se crea en pobladores y se enlaza en nacimientos) --}}
+        <div class="col-span-4 bg-white border border-gray-300 rounded p-4 grid grid-cols-4 gap-4">
+            <h2 class="col-span-4 font-bold text-lg border-b pb-2">Datos del Recién Nacido</h2>
 
-    {{-- Datos de la Madre --}}
-    <div class="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-            <h2 class="font-semibold text-gray-800">Datos de la Madre</h2>
-            <div class="flex space-x-4 text-sm">
-                <label class="inline-flex items-center space-x-1">
-                    <input type="radio" name="tipo_madre" value="poblador" {{ old('tipo_madre', 'poblador') == 'poblador' ? 'checked' : '' }} onchange="toggleMadre()">
-                    <span>Pobladora de la comunidad</span>
-                </label>
-                <label class="inline-flex items-center space-x-1">
-                    <input type="radio" name="tipo_madre" value="externo" {{ old('tipo_madre') == 'externo' ? 'checked' : '' }} onchange="toggleMadre()">
-                    <span>Externa / No registrada</span>
-                </label>
+            <div class="flex flex-col">
+                <label>Nombres</label>
+                <input type="text" name="nombres" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('nombres') }}" />
+                @error('nombres')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
-        </div>
 
-        <div id="madre-poblador">
-            <label class="block text-sm font-medium mb-1">Seleccionar madre en pobladores</label>
-            <select name="id_madre" class="w-full border border-gray-300 rounded px-3 py-2">
-                <option value="">Seleccione una pobladora</option>
-                @foreach($pobladores as $poblador)
-                <option value="{{ $poblador->id }}" {{ old('id_madre') == $poblador->id ? 'selected' : '' }}>
-                    {{ $poblador->nombre_completo }} {{ $poblador->dni ? '(DNI: '.$poblador->dni.')' : '' }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+            <div class="flex flex-col">
+                <label>Apellido Paterno</label>
+                <input type="text" name="apellido_paterno" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('apellido_paterno') }}" />
+                @error('apellido_paterno')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-        <div id="madre-externo" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
-            <div>
-                <label class="block text-sm font-medium mb-1">DNI de la Madre (externa)</label>
-                <input type="text" name="madre_dni" value="{{ old('madre_dni') }}" class="w-full border border-gray-300 rounded px-3 py-2">
+            <div class="flex flex-col">
+                <label>Apellido Materno</label>
+                <input type="text" name="apellido_materno" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('apellido_materno') }}" />
+                @error('apellido_materno')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Nombre Completo de la Madre *</label>
-                <input type="text" name="madre_nombre_completo" value="{{ old('madre_nombre_completo') }}" class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-        </div>
-    </div>
 
-    {{-- Datos del Padre --}}
-    <div class="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-            <h2 class="font-semibold text-gray-800">Datos del Padre (opcional)</h2>
-            <div class="flex space-x-4 text-sm">
-                <label class="inline-flex items-center space-x-1">
-                    <input type="radio" name="tipo_padre" value="poblador" {{ old('tipo_padre', 'poblador') == 'poblador' ? 'checked' : '' }} onchange="togglePadre()">
-                    <span>Poblador de la comunidad</span>
-                </label>
-                <label class="inline-flex items-center space-x-1">
-                    <input type="radio" name="tipo_padre" value="externo" {{ old('tipo_padre') == 'externo' ? 'checked' : '' }} onchange="togglePadre()">
-                    <span>Externo / No registrado</span>
-                </label>
-            </div>
-        </div>
-
-        <div id="padre-poblador">
-            <label class="block text-sm font-medium mb-1">Seleccionar padre en pobladores</label>
-            <select name="id_padre" class="w-full border border-gray-300 rounded px-3 py-2">
-                <option value="">No especificado / Seleccione poblador</option>
-                @foreach($pobladores as $poblador)
-                <option value="{{ $poblador->id }}" {{ old('id_padre') == $poblador->id ? 'selected' : '' }}>
-                    {{ $poblador->nombre_completo }} {{ $poblador->dni ? '(DNI: '.$poblador->dni.')' : '' }}
-                </option>
-                @endforeach
-            </select>
-        </div>
-
-        <div id="padre-externo" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
-            <div>
-                <label class="block text-sm font-medium mb-1">DNI del Padre (externo)</label>
-                <input type="text" name="padre_dni" value="{{ old('padre_dni') }}" class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Nombre Completo del Padre</label>
-                <input type="text" name="padre_nombre_completo" value="{{ old('padre_nombre_completo') }}" class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-        </div>
-    </div>
-
-    {{-- Datos del Recién Nacido --}}
-    <div class="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-3">
-        <h2 class="font-semibold text-gray-800 border-b pb-2">Datos del Recién Nacido</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Nombres *</label>
-                <input type="text" name="nombres" value="{{ old('nombres') }}" required class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Apellido Paterno *</label>
-                <input type="text" name="apellido_paterno" value="{{ old('apellido_paterno') }}" required class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Apellido Materno *</label>
-                <input type="text" name="apellido_materno" value="{{ old('apellido_materno') }}" required class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Fecha de Nacimiento *</label>
-                <input type="date" name="fecha_nacimiento" value="{{ old('fecha_nacimiento', date('Y-m-d')) }}" required class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Hora de Nacimiento</label>
-                <input type="time" name="hora_nacimiento" value="{{ old('hora_nacimiento') }}" class="w-full border border-gray-300 rounded px-3 py-2">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Sexo *</label>
-                <select name="sexo" required class="w-full border border-gray-300 rounded px-3 py-2">
-                    <option value="">Seleccione</option>
-                    <option value="M" {{ old('sexo') == 'M' ? 'selected' : '' }}>Masculino (M)</option>
-                    <option value="F" {{ old('sexo') == 'F' ? 'selected' : '' }}>Femenino (F)</option>
+            <div class="flex flex-col">
+                <label>Sexo</label>
+                <select name="sexo" class="border border-gray-300 rounded px-2 py-1">
+                    <option value="">Seleccione sexo</option>
+                    <option value="M" @if (old('sexo') == 'M') selected @endif>Masculino (M)</option>
+                    <option value="F" @if (old('sexo') == 'F') selected @endif>Femenino (F)</option>
                 </select>
+                @error('sexo')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Familia (opcional)</label>
-                <select name="id_familia" class="w-full border border-gray-300 rounded px-3 py-2">
+
+            <div class="flex flex-col">
+                <label>Fecha Nacimiento</label>
+                <input type="date" name="fecha_nacimiento" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('fecha_nacimiento', date('Y-m-d')) }}" />
+                @error('fecha_nacimiento')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="flex flex-col">
+                <label>Hora Nacimiento</label>
+                <input type="time" name="hora_nacimiento" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('hora_nacimiento') }}" />
+                @error('hora_nacimiento')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="flex flex-col col-span-2">
+                <label>Familia (opcional)</label>
+                <select name="id_familia" class="border border-gray-300 rounded px-2 py-1">
                     <option value="">Sin familia asignada</option>
-                    @foreach($familias as $familia)
-                    <option value="{{ $familia->id }}" {{ old('id_familia') == $familia->id ? 'selected' : '' }}>
-                        {{ $familia->apellidos }} ({{ $familia->comunidad ? $familia->comunidad->nombre : 'Comunidad' }})
-                    </option>
+                    @foreach ($familias as $familia)
+                        <option value="{{ $familia->id }}" @if (old('id_familia') == $familia->id) selected @endif>
+                            {{ $familia->apellidos }} @if($familia->numero_familia) ({{ $familia->numero_familia }}) @endif
+                        </option>
                     @endforeach
                 </select>
+                @error('id_familia')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
         </div>
-    </div>
 
-    {{-- Detalles del Parto --}}
-    <div class="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-3">
-        <h2 class="font-semibold text-gray-800 border-b pb-2">Detalles del Parto</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Tipo de Parto</label>
-                <input type="text" name="tipo_parto" value="{{ old('tipo_parto') }}" placeholder="Ej. Eutócico, Cesárea" class="w-full border border-gray-300 rounded px-3 py-2">
+        {{-- Madre: pobladora de la comunidad o externa --}}
+        <div class="col-span-2 bg-white border border-gray-300 rounded p-4 space-y-3">
+            <div class="flex items-center justify-between border-b pb-2">
+                <h2 class="font-bold text-lg">Madre</h2>
+                <select name="tipo_madre" x-model="tipoMadre" class="border border-gray-300 rounded px-2 py-1 text-sm">
+                    <option value="poblador">Pobladora (de la comunidad)</option>
+                    <option value="externo">Externa (no registrada)</option>
+                </select>
             </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Lugar de Nacimiento</label>
-                <input type="text" name="lugar_nacimiento" value="{{ old('lugar_nacimiento', 'Centro de Salud San Pedro y San Pablo') }}" class="w-full border border-gray-300 rounded px-3 py-2">
+
+            <div x-show="tipoMadre === 'poblador'" class="flex flex-col">
+                <label>Seleccionar Pobladora</label>
+                <select name="id_madre" x-model="madreId" class="border border-gray-300 rounded px-2 py-1">
+                    <option value="">Seleccione una pobladora</option>
+                    @foreach ($pobladores as $poblador)
+                        <option value="{{ $poblador->id }}">
+                            {{ $poblador->nombres }} {{ $poblador->apellido_paterno }} {{ $poblador->apellido_materno }}
+                            @if($poblador->dni) - DNI: {{ $poblador->dni }} @endif
+                        </option>
+                    @endforeach
+                </select>
+                @error('id_madre')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
-            <div class="md:col-span-2">
-                <label class="block text-sm font-medium mb-1">Observaciones</label>
-                <textarea name="observaciones" rows="3" class="w-full border border-gray-300 rounded px-3 py-2">{{ old('observaciones') }}</textarea>
+
+            <div x-show="tipoMadre === 'externo'" class="space-y-3">
+                <div class="flex flex-col">
+                    <label>DNI Madre (externa)</label>
+                    <input type="text" name="madre_dni" x-model="madreDni"
+                        class="border border-gray-300 rounded px-2 py-1" />
+                    @error('madre_dni')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div class="flex flex-col">
+                    <label>Nombre Completo Madre (externa)</label>
+                    <input type="text" name="madre_nombre_completo" x-model="madreNombre"
+                        class="border border-gray-300 rounded px-2 py-1" />
+                    @error('madre_nombre_completo')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="flex justify-end space-x-2">
-        <a href="{{ route('nacimientos.index') }}" class="px-4 py-2 bg-gray-400 text-white rounded">Cancelar</a>
-        <button type="submit" class="px-4 py-2 bg-cyan-700 text-white rounded hover:bg-cyan-500">Guardar Nacimiento</button>
-    </div>
-</form>
+        {{-- Padre: poblador de la comunidad o externo --}}
+        <div class="col-span-2 bg-white border border-gray-300 rounded p-4 space-y-3">
+            <div class="flex items-center justify-between border-b pb-2">
+                <h2 class="font-bold text-lg">Padre (opcional)</h2>
+                <select name="tipo_padre" x-model="tipoPadre" class="border border-gray-300 rounded px-2 py-1 text-sm">
+                    <option value="poblador">Poblador (de la comunidad)</option>
+                    <option value="externo">Externo (no registrado)</option>
+                </select>
+            </div>
 
-<script>
-    function toggleMadre() {
-        const esPoblador = document.querySelector('input[name="tipo_madre"]:checked').value === 'poblador';
-        document.getElementById('madre-poblador').classList.toggle('hidden', !esPoblador);
-        document.getElementById('madre-externo').classList.toggle('hidden', esPoblador);
-    }
+            <div x-show="tipoPadre === 'poblador'" class="flex flex-col">
+                <label>Seleccionar Poblador</label>
+                <select name="id_padre" x-model="padreId" class="border border-gray-300 rounded px-2 py-1">
+                    <option value="">No especificado / Seleccione poblador</option>
+                    @foreach ($pobladores as $poblador)
+                        <option value="{{ $poblador->id }}">
+                            {{ $poblador->nombres }} {{ $poblador->apellido_paterno }} {{ $poblador->apellido_materno }}
+                            @if($poblador->dni) - DNI: {{ $poblador->dni }} @endif
+                        </option>
+                    @endforeach
+                </select>
+                @error('id_padre')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-    function togglePadre() {
-        const esPoblador = document.querySelector('input[name="tipo_padre"]:checked').value === 'poblador';
-        document.getElementById('padre-poblador').classList.toggle('hidden', !esPoblador);
-        document.getElementById('padre-externo').classList.toggle('hidden', esPoblador);
-    }
+            <div x-show="tipoPadre === 'externo'" class="space-y-3">
+                <div class="flex flex-col">
+                    <label>DNI Padre (externo)</label>
+                    <input type="text" name="padre_dni" x-model="padreDni"
+                        class="border border-gray-300 rounded px-2 py-1" />
+                    @error('padre_dni')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div class="flex flex-col">
+                    <label>Nombre Completo Padre (externo)</label>
+                    <input type="text" name="padre_nombre_completo" x-model="padreNombre"
+                        class="border border-gray-300 rounded px-2 py-1" />
+                    @error('padre_nombre_completo')
+                        <span class="text-red-500 text-sm">{{ $message }}</span>
+                    @enderror
+                </div>
+            </div>
+        </div>
 
-    toggleMadre();
-    togglePadre();
-</script>
+        {{-- Detalles del parto --}}
+        <div class="col-span-4 bg-white border border-gray-300 rounded p-4 grid grid-cols-4 gap-4">
+            <h2 class="col-span-4 font-bold text-lg border-b pb-2">Detalles del Parto</h2>
+
+            <div class="flex flex-col">
+                <label>Tipo de Parto</label>
+                <input type="text" name="tipo_parto" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('tipo_parto') }}" placeholder="Ej. Eutócico, Cesárea" />
+                @error('tipo_parto')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
+
+{{--             <div class="flex flex-col col-span-3">
+                <label>Lugar de Nacimiento</label>
+                <input type="text" name="lugar_nacimiento" class="border border-gray-300 rounded px-2 py-1"
+                    value="{{ old('lugar_nacimiento') }}" placeholder="Ej. Centro de Salud San Pedro y San Pablo" />
+                @error('lugar_nacimiento')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div> --}}
+                                <!-- Dirección -->
+                    <div class="md:col-span-2 lg:col-span-3">
+                        <label class="block font-semibold text-gray-700 mb-2">Lugar de Nacimiento</label>
+                        <input type="text" name="direccion" maxlength="200"
+                            value="{{ old('direccion') }}"
+                            placeholder="Ingrese la dirección del poblador"
+                            class="w-full border rounded-xl px-4 py-3">
+                        @error('direccion')
+                            <p class="text-red-600 text-sm">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+            <div class="flex flex-col col-span-4">
+                <label>Observaciones</label>
+                <textarea name="observaciones" rows="2" class="border border-gray-300 rounded px-2 py-1">{{ old('observaciones') }}</textarea>
+                @error('observaciones')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
+        </div>
+
+        {{-- Vista previa rápida de los padres elegidos --}}
+        <div class="col-span-4 bg-gray-50 border border-gray-300 rounded p-3 text-sm">
+            <strong>Resumen de padres a guardar:</strong>
+            <span class="ml-2">
+                Madre:
+                <template x-if="tipoMadre === 'poblador'">
+                    <span x-text="madreSeleccionada ? `${madreSeleccionada.nombres} ${madreSeleccionada.apellido_paterno} ${madreSeleccionada.apellido_materno}` : 'No seleccionada'"></span>
+                </template>
+                <template x-if="tipoMadre === 'externo'">
+                    <span x-text="madreNombre ? `${madreNombre} (${madreDni || 'Sin DNI'})` : 'Externa sin nombre'"></span>
+                </template>
+            </span>
+            <span class="ml-4">
+                | Padre:
+                <template x-if="tipoPadre === 'poblador'">
+                    <span x-text="padreSeleccionado ? `${padreSeleccionado.nombres} ${padreSeleccionado.apellido_paterno} ${padreSeleccionado.apellido_materno}` : 'No especificado'"></span>
+                </template>
+                <template x-if="tipoPadre === 'externo'">
+                    <span x-text="padreNombre ? `${padreNombre} (${padreDni || 'Sin DNI'})` : 'Externo sin nombre'"></span>
+                </template>
+            </span>
+        </div>
+
+        <div class="col-span-4">
+            <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500">
+                Guardar
+            </button>
+        </div>
+    </form>
 @endsection

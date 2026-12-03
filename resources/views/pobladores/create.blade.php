@@ -65,7 +65,7 @@
 
                     <!-- Nombres -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Nombres *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Nombres </label>
                         <input type="text" name="nombres" required
                             value="{{ old('nombres') }}"
                             placeholder="Ingrese los nombres"
@@ -77,7 +77,7 @@
 
                     <!-- Apellido paterno -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Apellido paterno *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Apellido paterno </label>
                         <input type="text" name="apellido_paterno" required
                             value="{{ old('apellido_paterno') }}"
                             placeholder="Apellido paterno"
@@ -89,7 +89,7 @@
 
                     <!-- Apellido materno -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Apellido materno *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Apellido materno </label>
                         <input type="text" name="apellido_materno" required
                             value="{{ old('apellido_materno') }}"
                             placeholder="Apellido materno"
@@ -101,7 +101,7 @@
 
                     <!-- Fecha de nacimiento -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Fecha de nacimiento *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Fecha de nacimiento </label>
                         <input type="date" name="fecha_de_nacimiento" required
                             max="{{ date('Y-m-d') }}"
                             value="{{ old('fecha_de_nacimiento') }}"
@@ -113,7 +113,7 @@
 
                     <!-- Sexo -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Sexo *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Sexo </label>
                         <select name="sexo" required
                             class="w-full border rounded-xl px-4 py-3">
                             <option value="">Seleccione el sexo</option>
@@ -127,7 +127,7 @@
 
                     <!-- Comunidad -->
                     <div>
-                        <label class="block font-semibold text-gray-700 mb-2">Comunidad *</label>
+                        <label class="block font-semibold text-gray-700 mb-2">Comunidad </label>
                         <select name="id_comunidad" required
                             class="w-full border rounded-xl px-4 py-3">
                             <option value="">Seleccione una comunidad</option>

@@ -72,4 +72,5 @@ class Nacimiento extends Model
 
         return $this->padre_nombre_completo ?: 'No registrado';
     }
+
 }
